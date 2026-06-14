@@ -1,0 +1,17 @@
+{
+  "name": "print3d-studio",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "start": "node server/dist/index.js",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
